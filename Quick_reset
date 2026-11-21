@@ -1,0 +1,7 @@
+def calculate_base_price(hp, weight):
+    return (hp * 10) + (weight * 2)
+def apply_tax(base_cost):
+    return int(base_cost * 1.19)
+raw_cost = calculate_base_price(300, 1400)
+final_price = apply_tax(raw_cost)
+print(f"The final price is {final_price} euros")

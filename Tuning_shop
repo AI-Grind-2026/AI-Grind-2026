@@ -1,0 +1,45 @@
+cars = {
+    "Civic": 10000, "Gt86": 24000, "M4": 45000 
+}
+def create_order(car, price, stage_tune=False, ceramic_float=False):
+    total = price
+    if stage_tune == True:
+        total += 800
+    if ceramic_float == True:
+        total += 1200
+    return total
+
+
+while True:
+    print("Menu: ")
+    model = input(f"What car do you want? We have {cars}. Or quit to exit: ").strip().capitalize()
+    if model == "Q" or model == "Exit" or model == "Quit":
+        print("Goodbye!")
+        break
+    elif model in cars:
+        Stage_1 = input("Want a stage 1 for 800 euros more? (Y/N) ").strip().capitalize()
+        try:
+            if Stage_1 == "Y" or Stage_1 == "Yes":
+                stage_tune = True
+            elif Stage_1 == "N" or Stage_1 == "No":
+                stage_tune = False
+        except ValueError:
+            print("Please enter Yes or No.")
+        ceramic = input("Want ceramic coating for 1200 euros more? (Y/N) ").strip().capitalize()
+        try:
+            if ceramic == "Y" or ceramic == "Yes":
+                ceramic_float = True
+            elif ceramic == "N" or ceramic == "No":
+                ceramic_float = False
+        except ValueError:
+            print("Please enter Yes or No ")
+        Final_Total = create_order(car=model,price=cars[model],stage_tune=stage_tune, ceramic_float=ceramic_float)
+        print(f"Order confirmed, total {Final_Total} euros for {model}")
+    else:
+        print("Car not found")
+
+
+
+
+
+

@@ -1,0 +1,24 @@
+import json
+
+def load_data(filename):
+    try:
+        with open(filename, "r") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        print("Not found!")
+def save_data(filename, data):
+    with open(filename, "w") as file:
+        json.dump(data, file, indent=4)
+garage = load_data("garage.json")
+print(garage)
+while True:
+    user_delete = input("Which car do you want to delete? or (Q)uit...? ").strip().capitalize()
+    if user_delete in ("Q", "Quit", "Qit", "Qut", "uit"):
+        print("Goodbye then!")
+        break
+    elif user_delete in garage:
+        del garage[user_delete]
+        print(f"{user_delete} deleted succesfully!")
+        save_data("garage.json", garage)
+    else:
+        print("Car was not found in the garage... stolen?")

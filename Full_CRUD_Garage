@@ -1,0 +1,55 @@
+import json
+
+def save_data(filename, data):
+    with open(filename, "w") as file:
+        json.dump(data, file, indent=4)
+def load_data(filename):
+    try:
+        with open(filename, "r") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        print("Not found")
+        return {}
+garage = load_data("Garage.json")
+while True:
+    print("Menu: ")
+    menu_input = input("1. View | 2. Add | 3. Update Price | 4. Delete | 5. Quit ").strip().capitalize()
+    if menu_input in ("5", "Quit", "Q"):
+        print("Goodbye! ")
+        break
+    elif menu_input in ("1", "View", "V"):
+        for car in garage:
+            print(f"{car} has {garage[car]['HP']} horsepower and costs {garage[car]['Price']}")
+    elif menu_input in ("2", "A", "Add"):
+        try:
+            add_input = input("Which car you want to add? ")
+            hp_input = int(input("How much hp? "))
+            price_input = int(input("Whats the price? "))
+            #And here, is thjere also a better way to do this? Or did I mess up completly not only un-efficiently?
+            garage[add_input] = {"HP": hp_input, "Price": price_input}
+            save_data("garage.json", garage)
+            print("Data has been saved ")
+        except ValueError:
+            print("Where did humanity go wrong... ")
+            continue
+    elif menu_input in ("3", "Update", "Up", "U"):
+        Update_input = input("Which car you wanna update the price of? ").strip().capitalize()
+        if Update_input in garage:
+            try:
+                newprice_input = int(input("Whats the new price? "))
+                garage[Update_input] = {'Price': newprice_input} #Or should I write garage[car]['HP']['price']? Was there a better way? Is the whole section even right... hahaha
+                save_data("garage.json", garage)
+                print(f"The new price of {Update_input} is {newprice_input} euros! ")
+            except ValueError:
+                print("Aww man... ")
+                continue
+    elif menu_input in ("4", "D", "Delete"):
+        print("bet bet bet... ")
+        print(garage)
+        del_input = input("Which car you want to delete? ").strip().capitalize()
+        if del_input in garage:
+            del del_input
+            save_data("garage.json", garage)
+            print(f"Done! {del_input} has been deleted... ")
+        else:
+            print("Sorry we couldnt find that car, maybe a typo? ")
